@@ -149,3 +149,10 @@ regex = 'href="(\d+\.\d+\.\d+)/"'
 [radicle-ci-broker]
 source = "cratesio"
 cratesio = "radicle-ci-broker"
+
+# Radicle's HTTP daemon publishes releases under its own subdirectory on
+# files.radicle.dev, matching [radicle] above.
+[radicle-httpd]
+source = "regex"
+url = "https://files.radicle.dev/releases/radicle-httpd/"
+regex = 'href="(\d+\.\d+\.\d+)/"'

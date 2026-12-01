@@ -1,0 +1,19 @@
+# Maintainer: depot <https://github.com/danielphan2003/depot>
+# Upstream's static release binary, repackaged; nothing is compiled (see ../AUDIT.md).
+pkgname=radicle-httpd
+pkgver=0.31.0
+pkgrel=1
+pkgdesc='Radicle JSON HTTP API daemon for browsing repositories in a web browser'
+arch=('x86_64')
+url='https://radicle.dev'
+license=('MIT OR Apache-2.0')
+depends=('git')
+options=('!strip' '!debug')
+source=("https://files.radicle.dev/releases/$pkgname/$pkgver/$pkgname-$pkgver-x86_64-unknown-linux-musl.tar.xz")
+sha256sums=('b837befda0a0ccdeab2e6fdb1362ee8aa785fd104643c8f3f102e6ce31f67cf2')
+
+package() {
+  cd "$pkgname-$pkgver-x86_64-unknown-linux-musl"
+  install -Dm755 bin/radicle-httpd -t "$pkgdir/usr/bin"
+  install -Dm644 man/man1/radicle-httpd.1 -t "$pkgdir/usr/share/man/man1"
+}
